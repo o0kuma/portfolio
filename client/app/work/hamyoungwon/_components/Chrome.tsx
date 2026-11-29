@@ -3,17 +3,17 @@
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { CAMPUSES, LUMEN_BASE, NAV } from '@/lib/lumen/data'
-import { Mark } from './parts'
+import { ACADEMY, BASE, NAV, OFFICIAL_URL } from '@/lib/hamyoungwon/data'
+import { External, Wordmark } from './parts'
 
-/** Marks the current top-level menu: 학원 소개 / a division / 합격·소식. */
+/** Marks the current top-level menu: 학원 소개 / a division / 공지 · 설명회. */
 function useActiveLabel(): string | null {
   const pathname = usePathname()
   const params = useSearchParams()
-  if (pathname.startsWith(`${LUMEN_BASE}/about`)) return '학원 소개'
-  if (pathname.startsWith(`${LUMEN_BASE}/news`)) return '합격·소식'
-  if (pathname.startsWith(`${LUMEN_BASE}/courses`)) {
-    const d = params.get('d') ?? 'high'
+  if (pathname.startsWith(`${BASE}/about`)) return '학원 소개'
+  if (pathname.startsWith(`${BASE}/news`)) return '공지 · 설명회'
+  if (pathname.startsWith(`${BASE}/courses`)) {
+    const d = params.get('d') ?? 'mid'
     return NAV.find((n) => n.href.endsWith(`d=${d}`))?.label ?? null
   }
   return null
@@ -47,7 +47,7 @@ function Gnb() {
 function useReveal() {
   const pathname = usePathname()
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>('.lumen .rv-in:not(.on)')
+    const els = document.querySelectorAll<HTMLElement>('.hyw .rv-in:not(.on)')
     if (!('IntersectionObserver' in window)) {
       els.forEach((el) => el.classList.add('on'))
       return
@@ -64,9 +64,9 @@ function useReveal() {
     )
     els.forEach((el) => io.observe(el))
     // Content swapped in without a route change (e.g. ?d= tabs) gets observed too.
-    const root = document.querySelector('.lumen main')
+    const root = document.querySelector('.hyw main')
     const mo = new MutationObserver(() =>
-      document.querySelectorAll<HTMLElement>('.lumen .rv-in:not(.on)').forEach((el) => io.observe(el)),
+      document.querySelectorAll<HTMLElement>('.hyw .rv-in:not(.on)').forEach((el) => io.observe(el)),
     )
     if (root) mo.observe(root, { childList: true, subtree: true })
     return () => {
@@ -76,7 +76,7 @@ function useReveal() {
   }, [pathname])
 }
 
-export default function LumenChrome({ children }: { children: ReactNode }) {
+export default function Chrome({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const burgerRef = useRef<HTMLButtonElement>(null)
@@ -119,25 +119,28 @@ export default function LumenChrome({ children }: { children: ReactNode }) {
     <>
       <div className="demo">
         <span>
-          <b>포트폴리오 데모</b> · 가상의 학원입니다. 이름, 수치, 연락처, 후기는 모두 예시입니다.
+          <b>리뉴얼 시안</b> · kuuuma가 제작 중인 화면입니다. 공식 사이트는{' '}
+          <a href={OFFICIAL_URL} target="_blank" rel="noopener">
+            hamyoungwon.com
+          </a>
+          입니다.
         </span>
         <Link href="/work">← kuuuma 제작 사례로</Link>
       </div>
 
       <header className="hdr">
         <div className="wrap">
-          <Link href={LUMEN_BASE} className="mark" aria-label="루멘 입시영어 처음으로">
-            <Mark />
-            <b>LUMEN</b>
+          <Link href={BASE} className="mark" aria-label="함영원입시전문학원 처음으로">
+            <Wordmark />
           </Link>
           <Suspense fallback={<nav className="gnb" aria-label="주 메뉴" />}>
             <Gnb />
           </Suspense>
           <div className="hdr-r">
-            <button type="button" className="news" onClick={openSubscribe}>
-              소식 받기
-            </button>
-            <Link href={`${LUMEN_BASE}/consult`} className="btn btn-gold btn-sm">
+            <a href={ACADEMY.levelTestUrl} target="_blank" rel="noopener" className="news">
+              레벨 테스트 신청
+            </a>
+            <Link href={`${BASE}/consult`} className="btn btn-gold btn-sm">
               상담 신청
             </Link>
             <button
@@ -146,7 +149,7 @@ export default function LumenChrome({ children }: { children: ReactNode }) {
               className="burger"
               aria-label="메뉴 열기"
               aria-expanded={menuOpen}
-              aria-controls="lumen-mnav"
+              aria-controls="hy-mnav"
               onClick={() => setMenu(true)}
             >
               <i />
@@ -155,11 +158,10 @@ export default function LumenChrome({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <div className={`mnav${menuOpen ? ' open' : ''}`} id="lumen-mnav" role="dialog" aria-modal="true" aria-label="전체 메뉴" hidden={!menuOpen}>
+      <div className={`mnav${menuOpen ? ' open' : ''}`} id="hy-mnav" role="dialog" aria-modal="true" aria-label="전체 메뉴" hidden={!menuOpen}>
         <div className="mnav-top">
           <span className="mark">
-            <Mark />
-            <b>LUMEN</b>
+            <Wordmark />
           </span>
           <button ref={closeRef} type="button" className="burger" aria-label="메뉴 닫기" onClick={() => setMenu(false)} style={{ fontSize: 22 }}>
             ×
@@ -176,11 +178,14 @@ export default function LumenChrome({ children }: { children: ReactNode }) {
           </details>
         ))}
         <div className="mnav-cta">
-          <Link href={`${LUMEN_BASE}/consult`} className="btn btn-gold" onClick={() => setMenu(false)}>
+          <Link href={`${BASE}/consult`} className="btn btn-gold" onClick={() => setMenu(false)}>
             상담 신청
           </Link>
+          <a href={ACADEMY.levelTestUrl} target="_blank" rel="noopener" className="btn btn-ghost">
+            레벨 테스트 신청 <External />
+          </a>
           <button type="button" className="btn btn-ghost" onClick={openSubscribe}>
-            소식 받기
+            설명회 알림 받기
           </button>
         </div>
       </div>
@@ -192,32 +197,46 @@ export default function LumenChrome({ children }: { children: ReactNode }) {
           <div className="ft-grid">
             <div>
               <span className="mark" style={{ color: 'var(--ink)' }}>
-                <Mark />
-                <b>LUMEN</b>
+                <Wordmark />
               </span>
-              <p style={{ marginTop: 14, maxWidth: '24em' }}>읽는 힘이 점수가 되기까지. 대치동 입시 영어 루멘.</p>
+              <p style={{ marginTop: 14, maxWidth: '26em' }}>믿을 수 있는 영어 교육의 시작. {ACADEMY.founded}년 개원.</p>
             </div>
-            {CAMPUSES.map((c) => (
-              <div key={c.name}>
-                <h4>
-                  {c.name} · {c.divisions}
-                </h4>
-                <p className="tel">{c.phone}</p>
-                <p>
-                  {c.addr}
-                  <br />
-                  학원 등록 제0000호 · 사업자 000-00-00000
+            <div>
+              <h4>찾아오시는 길</h4>
+              <p className="tel">{ACADEMY.phone}</p>
+              <p>
+                {ACADEMY.address}
+                <br />
+                {ACADEMY.addressNote}
+              </p>
+            </div>
+            <div>
+              <h4>운영 시간</h4>
+              {ACADEMY.hours.map(([d, h]) => (
+                <p key={d}>
+                  {d} {h}
                 </p>
-              </div>
-            ))}
+              ))}
+              <p style={{ marginTop: 10 }}>
+                대표 {ACADEMY.ceo} · 사업자등록번호 {ACADEMY.bizNo}
+                <br />
+                학원등록번호 {ACADEMY.regNo}
+              </p>
+            </div>
           </div>
           <div className="ft-bot">
-            <nav aria-label="약관">
-              <a href="#">개인정보처리방침</a>
-              <a href="#">이용약관</a>
-              <a href="#">환불 규정</a>
+            <nav aria-label="관련 사이트">
+              <a href={ACADEMY.mathUrl} target="_blank" rel="noopener">
+                함수학학원
+              </a>
+              <a href={`${OFFICIAL_URL}/page/privacy_policy`} target="_blank" rel="noopener">
+                개인정보처리방침
+              </a>
+              <a href={`${OFFICIAL_URL}/page/terms_of_service`} target="_blank" rel="noopener">
+                이용약관
+              </a>
             </nav>
-            <span>© 루멘 입시영어 · 가상의 학원, kuuuma 포트폴리오 데모</span>
+            <span>© 함영원입시전문학원 · 리뉴얼 시안 (kuuuma 제작)</span>
           </div>
         </div>
       </footer>
@@ -227,7 +246,7 @@ export default function LumenChrome({ children }: { children: ReactNode }) {
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
             <path d="M3 5h14v10H3zM3 5l7 6 7-6" stroke="currentColor" strokeWidth="1.4" fill="none" />
           </svg>
-          소식 받기
+          설명회 알림
         </button>
         <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
@@ -238,16 +257,18 @@ export default function LumenChrome({ children }: { children: ReactNode }) {
       </div>
 
       <nav className="mbar" aria-label="빠른 상담">
-        <a href="tel:020000003">전화 상담</a>
-        <Link href={`${LUMEN_BASE}/consult#form`}>카카오톡</Link>
-        <Link href={`${LUMEN_BASE}/consult#form`} className="go">
-          상담 예약
+        <a href={ACADEMY.tel}>전화 상담</a>
+        <a href={ACADEMY.kakaoUrl} target="_blank" rel="noopener">
+          카카오톡
+        </a>
+        <Link href={`${BASE}/consult#form`} className="go">
+          상담 신청
         </Link>
       </nav>
 
       <dialog
         ref={dialogRef}
-        aria-labelledby="lumen-sub-t"
+        aria-labelledby="hy-sub-t"
         onClick={(e) => {
           if (e.target === dialogRef.current) dialogRef.current?.close()
         }}
@@ -256,8 +277,8 @@ export default function LumenChrome({ children }: { children: ReactNode }) {
           <button type="button" className="x" aria-label="닫기" onClick={() => dialogRef.current?.close()}>
             ✕
           </button>
-          <h3 id="lumen-sub-t">루멘 소식 받기</h3>
-          <p>설명회 일정과 학교별 시험 자료를 문자로 보내 드립니다.</p>
+          <h3 id="hy-sub-t">설명회 알림 받기</h3>
+          <p>입시설명회 일정이 열리면 문자로 알려 드립니다.</p>
           <form
             onSubmit={(e) => {
               e.preventDefault()
@@ -266,9 +287,9 @@ export default function LumenChrome({ children }: { children: ReactNode }) {
           >
             <input name="tel" inputMode="tel" placeholder="휴대폰 번호" aria-label="휴대폰 번호" autoComplete="off" />
             <div className="boxes">
-              {['초등', '중등', '고등', '국제'].map((x, i) => (
+              {['초등부', '중등부', '고등부', '외대부고'].map((x, i) => (
                 <label key={x}>
-                  <input type="checkbox" defaultChecked={i === 2} /> {x}
+                  <input type="checkbox" defaultChecked={i === 1} /> {x}
                 </label>
               ))}
             </div>
@@ -276,7 +297,7 @@ export default function LumenChrome({ children }: { children: ReactNode }) {
               신청하기
             </button>
             <p className="msg" role="status" style={{ fontSize: 13, color: subDone ? 'var(--gold-2)' : 'var(--ink-3)' }}>
-              {subDone ? '데모 화면이라 실제로 신청되지는 않습니다. 신청 완료 문구는 이렇게 보입니다.' : '데모 화면이라 실제로 신청되지 않습니다.'}
+              {subDone ? '리뉴얼 시안 화면이라 실제로 신청되지는 않습니다. 신청 완료 문구는 이렇게 보입니다.' : '리뉴얼 시안 화면이라 실제로 신청되지 않습니다.'}
             </p>
           </form>
         </div>
