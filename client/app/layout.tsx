@@ -3,16 +3,9 @@ import { Inter, Fraunces, Fira_Code, Nanum_Pen_Script } from 'next/font/google'
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import './globals.css'
 import Providers from '@/components/Providers'
+import SiteWidgets from '@/components/SiteWidgets'
 import ToastContainer from '@/components/Toast'
 import WebVitals from '@/components/WebVitals'
-import ChatbotWidgetClient from '@/components/ChatbotWidgetClient'
-import KuumaCompanionClient from '@/components/KuumaCompanionClient'
-import AmbientSoundtrackClient from '@/components/AmbientSoundtrackClient'
-import ExplorationBadgeClient from '@/components/ExplorationBadgeClient'
-import NightOwlClubClient from '@/components/NightOwlClubClient'
-
-
-import LiveCursorsClient from '@/components/LiveCursorsClient'
 import {
   getSiteUrl,
   SITE_NAME,
@@ -165,12 +158,7 @@ export default function RootLayout({
           {children}
           {/* Widgets sit inside Providers so they get the visitor's language
               and the footer's site settings (sound, companion, cursors). */}
-          <ChatbotWidgetClient />
-          <KuumaCompanionClient />
-          <AmbientSoundtrackClient />
-          <ExplorationBadgeClient />
-          <NightOwlClubClient />
-          <LiveCursorsClient />
+          <SiteWidgets />
         </Providers>
         <ToastContainer />
         <WebVitals />

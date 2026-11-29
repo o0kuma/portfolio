@@ -54,6 +54,7 @@ module.exports = {
         'cat-recipe': '#9FE6C8',
         'cat-food': '#FF8A66',
         'cat-game': '#BFD6FF',
+        'cat-work': '#D7C6FF',
         // Older token names, remapped onto the paper theme.
         night: '#FFFBF0',
         panel: '#FFFFFF',

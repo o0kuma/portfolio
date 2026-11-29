@@ -9,6 +9,7 @@ export const PRIMARY_NAV: NavItem[] = [
   { href: '/recipes', ko: '레시피', en: 'Recipes', section: 'recipe' },
   { href: '/food', ko: '맛집', en: 'Food', section: 'food' },
   { href: '/games', ko: '게임', en: 'Games', section: 'game' },
+  { href: '/work', ko: '제작 사례', en: 'Work', section: 'work' },
 ]
 
 export const MORE_NAV: NavItem[] = [

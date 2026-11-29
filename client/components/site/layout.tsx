@@ -13,14 +13,15 @@ const WIDTH: Record<PageWidth, string> = {
   wide: 'max-w-wide',
 }
 
-/** One colour per menu: 글 / 레시피 / 맛집 / 게임. */
-export type Section = 'post' | 'recipe' | 'food' | 'game'
+/** One colour per menu: 글 / 레시피 / 맛집 / 게임 / 제작 사례. */
+export type Section = 'post' | 'recipe' | 'food' | 'game' | 'work'
 
 export const SECTION_BG: Record<Section, string> = {
   post: 'bg-cat-post',
   recipe: 'bg-cat-recipe',
   food: 'bg-cat-food',
   game: 'bg-cat-game',
+  work: 'bg-cat-work',
 }
 
 /** Centred content column at one of the design widths. */
