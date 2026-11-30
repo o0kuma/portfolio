@@ -4,7 +4,7 @@ import { TIMETABLE, previewTerms } from '@/lib/hamyoungwon/timetable'
 import type { DivisionKey } from '@/lib/hamyoungwon/data'
 import type { Term } from '@/lib/hamyoungwon/format'
 import { Arrow, BigStats, CallBox, Channels, External, Features, SectionHead, TeacherGrid } from './_components/parts'
-import { DivisionTimetables } from './_components/interactive'
+import { DivisionTimetables, SubscribeButton } from './_components/interactive'
 
 export const metadata = { title: { absolute: '함영원입시전문학원 리뉴얼 시안 · kuuuma 제작 사례' } }
 // Seminar status ("신청 받는 중" / "마감") depends on today's date.
@@ -76,7 +76,7 @@ export default function HamyoungwonHome() {
               <Link key={d.key} href={`${BASE}/courses?d=${d.key}`} className={d.key === 'hafs' ? 'on' : undefined}>
                 <span>
                   <b>{d.name}</b>
-                  <small>{d.target ?? d.en}</small>
+                  <small className={d.target ? 'ko' : undefined}>{d.target ?? d.en}</small>
                 </span>
                 <span className="ar" aria-hidden="true">
                   →
@@ -156,6 +156,9 @@ export default function HamyoungwonHome() {
             <h3>
               입시설명회 <Link href={`${BASE}/news#seminars`}>전체 일정</Link>
             </h3>
+            <div style={{ margin: '4px 0 6px' }}>
+              <SubscribeButton />
+            </div>
             {[...open, ...closed].slice(0, 4).map((s) => {
               const isOpen = open.includes(s)
               return (

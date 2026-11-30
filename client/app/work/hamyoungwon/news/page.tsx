@@ -1,5 +1,6 @@
 import { NOTICES, OFFICIAL_URL, splitSeminars, todayKST } from '@/lib/hamyoungwon/data'
 import { External, LeftHead, NoticeList, PageHead, SeminarList } from '../_components/parts'
+import { SubscribeButton } from '../_components/interactive'
 
 export const metadata = { title: '공지 · 설명회' }
 export const revalidate = 3600
@@ -18,6 +19,9 @@ export default function NewsPage() {
       <section className="sec-sm curr" id="seminars">
         <div className="wrap">
           <LeftHead k="Seminar" title="입시설명회" lead={`신청 받는 중 ${open.length}건 · 지난 설명회 ${closed.length}건`} />
+          <div style={{ margin: '-16px 0 20px' }}>
+            <SubscribeButton />
+          </div>
           <SeminarList open={open} closed={closed} />
         </div>
       </section>

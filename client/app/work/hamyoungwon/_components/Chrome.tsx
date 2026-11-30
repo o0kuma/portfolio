@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ACADEMY, BASE, NAV, OFFICIAL_URL } from '@/lib/hamyoungwon/data'
 import { External, Wordmark } from './parts'
+import { SUBSCRIBE_EVENT } from './interactive'
 
 /** Marks the current top-level menu: 학원 소개 / a division / 공지 · 설명회. */
 function useActiveLabel(): string | null {
@@ -109,11 +110,17 @@ export default function Chrome({ children }: { children: ReactNode }) {
 
   useEffect(() => () => void (document.body.style.overflow = ''), [])
 
-  const openSubscribe = () => {
+  const openSubscribe = useCallback(() => {
     if (menuOpen) setMenu(false)
     setSubDone(false)
     dialogRef.current?.showModal()
-  }
+  }, [menuOpen, setMenu])
+
+  // Buttons inside pages (SubscribeButton) open the same dialog.
+  useEffect(() => {
+    window.addEventListener(SUBSCRIBE_EVENT, openSubscribe)
+    return () => window.removeEventListener(SUBSCRIBE_EVENT, openSubscribe)
+  }, [openSubscribe])
 
   return (
     <>

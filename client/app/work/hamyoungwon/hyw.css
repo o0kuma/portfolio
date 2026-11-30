@@ -511,3 +511,35 @@
 .hyw .tgrid{gap:0;background:none;border:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .hyw .tgrid .tc{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 @media(max-width:639px){.hyw .utabs{justify-content:flex-start}}
+.hyw form.f{grid-template-columns:minmax(0,1fr)}
+.hyw .f .row>*{min-width:0}
+.hyw .f input:not([type=radio]):not([type=checkbox]),.hyw .f select{width:100%;min-width:0}
+.hyw .seg{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hyw .seg span{padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:399px){.hyw .seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hyw .seg label:nth-child(2) span{border-right:0}
+.hyw .seg label:nth-child(-n+2) span{border-bottom:1px solid var(--line)}}
+.hyw .float{display:none}
+@media(min-width:1420px){.hyw .float{display:flex}}
+.hyw .sub-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line-2);border-radius:2px;font-size:13.5px;font-weight:700;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.hyw .sub-btn:hover{border-color:var(--gold);color:var(--gold-2)}
+.hyw .channels span{overflow-wrap:anywhere}
+@media(max-width:479px){.hyw .channels{grid-template-columns:1fr}
+.hyw .channels a{min-height:0}}
+.hyw .st{white-space:nowrap}
+@media(max-width:599px){.hyw .ev{grid-template-columns:52px 1fr}
+.hyw .ev .st{grid-column:2;justify-self:start}
+.hyw .ev .d b{font-size:30px}}
+@media(max-width:959px){.hyw .wordmark{display:none}}
+.hyw .tt small.ko{font-family:var(--sans);font-style:normal;font-size:13px;font-weight:600}
+@media(max-width:479px){.hyw .tt a{padding:20px 16px;min-height:96px}
+.hyw .tt .ar{display:none}
+.hyw .tt b{font-size:16px}
+.hyw .tt small{white-space:nowrap;font-size:14px}
+.hyw .tt small.ko{font-size:12.5px}}
+@media(min-width:768px){.hyw .mbar{display:none}}
+@media(min-width:768px) and (max-width:1099px){.hyw .ft{padding-bottom:48px}}
+@media(min-width:960px){.hyw .tgrid{grid-template-columns:repeat(4,1fr)}}
+.hyw .ev-box h3 a,.hyw .ttv-more a,.hyw .notice a,.hyw .lh a{display:inline-flex;align-items:center;min-height:40px}
+.hyw .ev-box h3{align-items:center}
+.hyw .hdr .mark{min-height:44px}

@@ -85,6 +85,20 @@ export function TimetableView({ terms, limit, moreHref }: { terms: Term[]; limit
   )
 }
 
+/** Event the site chrome listens to, so any page can open the 설명회 알림 dialog. */
+export const SUBSCRIBE_EVENT = 'hyw:subscribe'
+
+export function SubscribeButton() {
+  return (
+    <button type="button" className="sub-btn" onClick={() => window.dispatchEvent(new Event(SUBSCRIBE_EVENT))}>
+      <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M3 5h14v10H3zM3 5l7 6 7-6" stroke="currentColor" strokeWidth="1.5" fill="none" />
+      </svg>
+      설명회 알림 받기
+    </button>
+  )
+}
+
 /** Main page: division tabs over a short timetable preview. */
 export function DivisionTimetables({ data }: { data: Record<DivisionKey, Term[]> }) {
   const [key, setKey] = useState<DivisionKey>('mid')
