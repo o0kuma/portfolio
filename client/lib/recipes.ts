@@ -253,4 +253,27 @@ export const RECIPES: Recipe[] = [
     ],
     sourceUrl: 'https://www.instagram.com/cook_hoon_/',
   },
+  {
+    slug: 'kalguksu',
+    title: '칼국수',
+    servings: '물 500ml 기준',
+    // The source reel gives no amounts for some ingredients; those stay blank.
+    measurementNote: '분량이 원문에 없는 재료는 양을 적지 않았습니다.',
+    ingredientGroups: [
+      {
+        title: '끓이기',
+        items: ['만두', '양파 0.5개', '부추', '치킨스톡', '간장 2', '마늘', '물 500ml'],
+      },
+      {
+        title: '마무리',
+        items: ['삶은 칼국수', '계란 1개', '참기름', '김가루'],
+      },
+    ],
+    steps: [
+      '냄비에 만두, 양파 0.5개, 부추, 치킨스톡, 간장 2, 마늘, 물 500ml를 넣고 끓입니다.',
+      '삶은 칼국수와 계란 1개, 참기름을 넣고 한 번 더 끓입니다.',
+      '김가루를 뿌리면 완성입니다.',
+    ],
+    sourceUrl: 'https://www.instagram.com/dasol2__/',
+  },
 ]
